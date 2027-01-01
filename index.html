@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#7200ff">
+  <title>yupi servers · made by mukecito_</title>
+  <meta name="description" content="servidores de minecraft yupi · made by mukecito_ · powered by claude ai">
+  <link rel="icon" href="img/icono.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  .brand img,.av{border-radius:50%}
+  .btn,.nav a,.mapbtn{border-radius:12px}
+  .card{border-radius:22px}
+  .badge{border-radius:8px}
+  .tags span{border-radius:10px}
+  .banner,.row,.stats{border-radius:14px}
+  .splash{border-radius:10px}
+  #toast{border-radius:14px}
+  :root{--bg:#050008;--card:rgba(20,6,46,.72);--txt:#f5edff;--mut:#c9a6ff;--hi:#b98bff;--main:#7200ff;--main-soft:#9d4dff;--main-deep:#3d0090;--pink:#ff4fd8;--gold:#ffd166;--edge:#5a1fc2;--glass:rgba(255,255,255,.06);--bt:#fff;--bb:rgba(255,255,255,.5);--bf:rgba(255,255,255,.12);--dc:#5865f2;--dc-txt:#8c95ff;--wa:#25d366;--wa-txt:#25d366}
+  [data-theme=light]{--bg:#fff;--card:rgba(255,255,255,.88);--txt:#1c0538;--mut:#5b2fa0;--hi:#7200ff;--edge:#c9a3ff;--glass:rgba(114,0,255,.06);--bt:#2b0a4f;--bb:rgba(114,0,255,.4);--bf:rgba(114,0,255,.1);--dc-txt:#5865f2;--wa-txt:#128c4a}
+  body{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;text-transform:lowercase}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer;border:0}
+  code{font-family:inherit;font-size:17px;font-weight:800;word-break:break-all}
+  #fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+  [data-theme=light] #fx{display:none}
+  .top{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;background:rgba(8,3,18,.42);border-bottom:2px solid #ff4fd866}
+  [data-theme=light] .top{background:rgba(255,255,255,.55);border-bottom-color:#7200ff66}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--txt);font-weight:900;font-size:20px;text-decoration:none}
+  .brand img{width:40px;height:40px;border:2px solid var(--main-soft)}
+  .nav{display:flex;gap:6px;flex-wrap:wrap}
+  .nav a{color:var(--txt);text-decoration:none;font-weight:800;padding:8px 14px;border:2px solid transparent}
+  .nav a:hover,.nav a.on{background:var(--main);color:#fff;border-color:var(--main-soft)}
+  .ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;font-weight:800;color:var(--bt);background:transparent;border:2px solid var(--bb);text-decoration:none;white-space:nowrap;transition:transform .15s,background .2s,color .2s}
+  .btn:hover{transform:translate(-2px,-2px);background:var(--bf);box-shadow:4px 4px 0 var(--main-deep)}
+  .btn.pr{color:var(--hi);border-color:var(--main-soft)}
+  .btn.pr:hover{background:var(--main);color:#fff;border-color:var(--main)}
+  .join{display:inline-block;transition:transform .15s}
+  .join img{display:block;height:52px;width:auto;max-width:100%}
+  .join.sm img{height:38px}
+  .join:hover{transform:translateY(-3px)}
+  section{max-width:1000px;margin:0 auto;padding:36px 18px}
+  .hero{text-align:center;padding-top:48px}
+  .sticker{display:inline-block;animation:float 4s ease-in-out infinite;will-change:transform}
+  .sticker img{display:block;width:min(420px,78vw);margin:0 auto}
+  .sticker.sm img{width:min(280px,70vw)}
+  .fb{font-size:clamp(40px,8vw,72px);font-weight:900;line-height:1}
+  @keyframes float{50%{transform:translateY(-8px)}}
+  .splash{display:inline-block;margin-top:22px;padding:6px 14px;background:#1a0630cc;border:2px solid var(--gold);color:var(--gold);font-weight:900;transform:rotate(-3deg);cursor:pointer}
+  .sub{margin-top:14px;color:var(--mut);font-weight:800;font-size:18px}
+  .stats{margin-top:18px;display:inline-block;padding:8px 16px;background:var(--glass);border:2px dashed var(--edge);font-weight:800}
+  .ny{margin-top:14px;font-size:22px;font-weight:900;color:var(--gold)}
+  h2{text-align:center;font-size:clamp(28px,4.5vw,40px);font-weight:900;margin-bottom:24px;background:linear-gradient(90deg,var(--main),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px}
+  .soc-grid{margin-top:26px}
+  .card{background:var(--card);border:3px solid var(--edge);padding:22px;box-shadow:6px 6px 0 var(--main-deep)}
+  .badge{display:inline-block;background:#7200ffd9;color:#fff;font-weight:900;font-size:13px;padding:4px 10px;margin-bottom:8px}
+  .card h3{font-size:26px;font-weight:900;margin-bottom:4px}
+  .banner{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:2px solid var(--edge);margin-bottom:14px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border:2px dashed var(--edge);background:var(--glass)}
+  .row small{display:block;color:var(--mut);font-weight:800;font-size:14px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .tags span{padding:6px 10px;background:#7200ff2e;font-weight:700;font-size:14px}
+  .cta{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:18px;margin-top:26px}
+  .soc{text-align:center}
+  .av{position:relative;width:120px;height:120px;margin:0 auto 14px;border:4px solid var(--main-soft);overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--main),var(--pink));color:#fff;font-size:46px;font-weight:900}
+  .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .soc h3{color:var(--hi);font-size:26px}
+  .soc p{color:var(--mut);font-weight:700;margin:6px 0 16px}
+  .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+  .info h3{font-size:21px;color:var(--hi);margin-bottom:10px}
+  .info p,.info li{line-height:1.6;font-weight:600}
+  .info ul{list-style:none;display:grid;gap:10px}
+  footer{text-align:center;padding:30px 16px 50px;color:var(--mut);font-weight:700;line-height:1.8}
+  footer b,footer a{color:var(--hi)}
+  #toast{position:fixed;left:50%;bottom:24px;z-index:99;transform:translate(-50%,160px);background:#7200ffdd;color:#fff;font-weight:900;padding:12px 22px;box-shadow:0 6px 0 var(--main-deep);transition:transform .35s;white-space:nowrap}
+  #toast.show{transform:translate(-50%,0)}
+  .mapbtn{margin-top:14px}
+  .egg-wrap{text-align:center;padding:0 16px 48px}
+  #egg{display:block;width:min(220px,60vw);height:auto;margin:0 auto;cursor:pointer;transition:transform .2s}
+  #egg:hover{transform:scale(1.05) rotate(-3deg)}
+  .star{position:fixed;z-index:120;pointer-events:none;font-size:22px;color:var(--gold);transform:translate(-50%,-50%);animation:burst .9s ease-out forwards;text-shadow:0 0 10px #ffd166aa}
+  @keyframes burst{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot));opacity:0}}
+  @media(max-width:640px){
+  .brand span{display:none}
+  .brand img{width:30px;height:30px}
+  .nav{order:3;width:100%;justify-content:center;gap:4px}
+  .nav a{padding:5px 10px;font-size:13px}
+  .top{padding:6px 8px;gap:6px}
+  .ctrl{gap:5px}
+  .ctrl .btn{padding:5px 8px;font-size:13px}
+  .join img{height:34px}
+  .join.sm img{height:30px}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+
+  <canvas id="fx"></canvas>
+
+  <header class="top">
+    <a class="brand" href="#"><img src="img/icono.png" alt="" onerror="this.remove()"><span>yupi servers</span></a>
+    <nav class="nav">
+      <a href="#servers" data-i18n="n1"></a>
+      <a href="#info" data-i18n="n2"></a>
+      <a href="#social" data-i18n="n3"></a>
+    </nav>
+    <div class="ctrl">
+      <button class="btn" id="lang" aria-label="idioma"></button>
+      <button class="btn" id="theme" aria-label="tema"></button>
+      <button class="btn" id="snd" aria-label="sonido"></button>
+      <a class="join sm" data-link="discord" target="_blank" rel="noopener"><img src="img/discord.png" alt="discord"></a>
+      <a class="join sm" data-link="whatsapp" target="_blank" rel="noopener"><img src="img/whatsapp.png" alt="whatsapp"></a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="sticker"><img src="img/logo.png" alt="yupi servers" onerror="this.outerHTML='<h1 class=fb>yupi servers</h1>'"></div>
+    <div><span class="splash" id="splash"></span></div>
+    <p class="sub" data-i18n="hsub"></p>
+    <p class="stats" data-i18n="stats"></p>
+    <p class="ny" data-i18n="ny"></p>
+  </section>
+
+  <section id="servers">
+    <h2 data-i18n="t1"></h2>
+    <div class="grid">
+      <article class="card">
+        <img class="banner" src="img/events.png" alt="events" loading="lazy" onerror="this.remove()">
+        <span class="badge">bedrock &amp; java</span>
+        <h3>🗓️ events server</h3>
+        <div class="row"><div><small>🌐 ip</small><code>yupi-events.aternos.me</code></div><button class="btn pr cp" data-v="yupi-events.aternos.me">📋 <span data-i18n="copy"></span></button></div>
+        <div class="row"><div><small>🔌 <span data-i18n="port"></span></small><code>40101</code></div><button class="btn pr cp" data-v="40101">📋 <span data-i18n="copy"></span></button></div>
+        <div class="tags"><span data-i18n="jv"></span><span data-i18n="bd"></span></div>
+      </article>
+      <article class="card">
+        <img class="banner" src="img/smp.png" alt="main server" loading="lazy" onerror="this.remove()">
+        <span class="badge">bedrock &amp; java</span>
+        <h3>⭐ main server</h3>
+        <div class="row"><div><small>🌐 ip</small><code>yupi-smp.exaroton.me</code></div><button class="btn pr cp" data-v="yupi-smp.exaroton.me">📋 <span data-i18n="copy"></span></button></div>
+        <div class="row"><div><small>🔌 <span data-i18n="port"></span></small><code>56390</code></div><button class="btn pr cp" data-v="56390">📋 <span data-i18n="copy"></span></button></div>
+        <div class="tags"><span data-i18n="jv"></span><span data-i18n="bd"></span></div>
+      </article>
+      <article class="card">
+        <img class="banner" src="img/lite.png" alt="lite server" loading="lazy" onerror="this.remove()">
+        <h3>⚡ lite server</h3>
+        <div class="row"><div><small>🌐 ip</small><code>yupis.mineworld.space</code></div><button class="btn pr cp" data-v="yupis.mineworld.space">📋 <span data-i18n="copy"></span></button></div>
+        <div class="tags"><span data-i18n="solo"></span><span>🕒 24/7</span><span>🧱 <span data-i18n="ver"></span> 26.2</span></div>
+        <a class="btn pr mapbtn" href="https://yupis.mineworld.space/map#overworld,orbit,0,0,260,0.5,0.85" target="_blank" rel="noopener">🗺️ <span data-i18n="map"></span></a>
+      </article>
+    </div>
+    <div class="cta">
+      <a class="join" data-link="discord" target="_blank" rel="noopener"><img src="img/discord.png" alt="discord"></a>
+      <a class="join" data-link="whatsapp" target="_blank" rel="noopener"><img src="img/whatsapp.png" alt="whatsapp"></a>
+    </div>
+  </section>
+
+  <section id="info">
+    <h2 data-i18n="t2"></h2>
+    <div class="info">
+      <div class="card"><h3 data-i18n="i1h"></h3><p data-i18n="i1"></p></div>
+      <div class="card"><h3 data-i18n="i2h"></h3><ul><li data-i18n="i2a"></li><li data-i18n="i2b"></li></ul></div>
+      <div class="card"><h3 data-i18n="i3h"></h3><p data-i18n="i3"></p></div>
+      <div class="card"><h3 data-i18n="i4h"></h3><p data-i18n="i4"></p></div>
+    </div>
+    <div class="cta">
+      <a class="join" data-link="discord" target="_blank" rel="noopener"><img src="img/discord.png" alt="discord"></a>
+      <a class="join" data-link="whatsapp" target="_blank" rel="noopener"><img src="img/whatsapp.png" alt="whatsapp"></a>
+    </div>
+  </section>
+
+  <section id="social">
+    <h2 data-i18n="t3"></h2>
+    <div class="cta"><div class="sticker sm"><img src="img/listen.png" alt="listen!" onerror="this.parentNode.remove()"></div></div>
+    <div class="grid soc-grid">
+      <article class="card soc">
+        <div class="av"><img src="img/tiktok-yupi.png" alt="" onerror="this.remove()"><span>y</span></div>
+        <span class="badge" data-i18n="ofc"></span>
+        <h3>✦ yupi.livp0 ✦</h3>
+        <p data-i18n="s1"></p>
+        <a class="btn pr" href="https://www.tiktok.com/@yupi.livp0" target="_blank" rel="noopener">🎵 <span data-i18n="tk"></span></a>
+      </article>
+      <article class="card soc">
+        <div class="av"><img src="img/tiktok-kvds.png" alt="" onerror="this.remove()"><span>m</span></div>
+        <span class="badge" data-i18n="cr"></span>
+        <h3>mukecito_</h3>
+        <p data-i18n="s2"></p>
+        <a class="btn pr" href="https://www.tiktok.com/@._kvds_" target="_blank" rel="noopener">🎵 <span data-i18n="tk"></span></a>
+      </article>
+    </div>
+    <div class="cta">
+      <a class="join" data-link="discord" target="_blank" rel="noopener"><img src="img/discord.png" alt="discord"></a>
+      <a class="join" data-link="whatsapp" target="_blank" rel="noopener"><img src="img/whatsapp.png" alt="whatsapp"></a>
+    </div>
+  </section>
+
+  <footer>
+    <p data-i18n="foot"></p>
+    <p><a data-link="discord" target="_blank" rel="noopener">discord</a> · <a data-link="whatsapp" target="_blank" rel="noopener">whatsapp</a></p>
+  </footer>
+  <div class="egg-wrap"><img id="egg" src="img/gato.png" alt="gato fumando" loading="lazy" onerror="this.style.display='none'"></div>
+  <div id="toast"></div>
+
+  <script>
+  const T={
+    es:{n1:'servidores',n2:'info',n3:'redes sociales',hsub:'servidores de minecraft para jugar con tus poyositos 💜',stats:'🎮 3 servidores · 🎵 2 cuentas · 💜 ∞ poyositos',ny:'¡feliz año nuevo!',t1:'🎮 servidores',t2:'📖 info',t3:'📱 redes sociales',port:'puerto (bedrock)',copy:'copiar',copied:'¡copiado! 💜',jv:'☕ java: cualquier versión',bd:'📱 bedrock: última versión',solo:'☕ solo java',ver:'versión',map:'mapa',ofc:'🔥 oficial',cr:'👑 creador',s1:'contenido oficial del yupi 🎬',s2:'hizo esta web ✨',tk:'ver en tiktok',i1h:'👋 ¿quiénes somos?',i1:'creadores de contenido que quieren que todos sus poyositos tengan lo mejor para jugar siempre con alguien. ¡sé feliz, bro! te esperamos en la casita del don yupi :3',i2h:'🎮 ¿cómo unirte?',i2a:'☕ <b>java:</b> multijugador → agregar servidor → pegá la ip.',i2b:'📱 <b>bedrock:</b> jugar → servidores → agregar servidor → ip y puerto.',i3h:'🆘 ¿server apagado?',i3:'los servers de aternos se encienden cuando alguien los inicia. si no podés entrar, pedí que lo prendan en el discord 💬',i4h:'💜 créditos',i4:'página hecha por mukecito_ con ayuda de claude ai ✨ gracias a todos los poyositos que pasan por acá.',foot:'hecho con 💜 por <b>mukecito_</b> · powered by claude ai 🤖',sp:['¡ahora con poyositos!','¡bro, sé feliz!','don yupi te saluda 👑','¡píxeles y morado!','hecho por mukecito_ ✨','¡sin creepers aquí!']},
+    en:{n1:'servers',n2:'info',n3:'social media',hsub:'minecraft servers to play with your poyositos 💜',stats:'🎮 3 servers · 🎵 2 accounts · 💜 ∞ poyositos',ny:'happy new year!',t1:'🎮 servers',t2:'📖 info',t3:'📱 social media',port:'port (bedrock)',copy:'copy',copied:'copied! 💜',jv:'☕ java: any version',bd:'📱 bedrock: latest version',solo:'☕ java only',ver:'version',map:'map',ofc:'🔥 official',cr:'👑 creator',s1:'official yupi content 🎬',s2:'made this website ✨',tk:'watch on tiktok',i1h:'👋 who are we?',i1:'content creators who want all our poyositos to have the best, so they can always play with someone. be happy, bro! we always want you in the little house of don yupi :3',i2h:'🎮 how to join?',i2a:'☕ <b>java:</b> multiplayer → add server → paste the ip.',i2b:'📱 <b>bedrock:</b> play → servers → add server → ip and port.',i3h:'🆘 server offline?',i3:'aternos servers turn on when someone starts them. if you cannot join, ask for it on discord 💬',i4h:'💜 credits',i4:'website made by mukecito_ with help from claude ai ✨ thanks to all the poyositos who stop by.',foot:'made with 💜 by <b>mukecito_</b> · powered by claude ai 🤖',sp:['now with poyositos!','be happy, bro!','don yupi says hi 👑','pixels & purple!','made by mukecito_ ✨','no creepers here!']},
+    ru:{n1:'серверы',n2:'инфо',n3:'соцсети',hsub:'серверы minecraft для игры с друзьями 💜',stats:'🎮 3 сервера · 🎵 2 аккаунта · 💜 ∞ poyositos',ny:'с новым годом!',t1:'🎮 серверы',t2:'📖 инфо',t3:'📱 соцсети',port:'порт (bedrock)',copy:'копировать',copied:'скопировано! 💜',jv:'☕ java: любая версия',bd:'📱 bedrock: последняя версия',solo:'☕ только java',ver:'версия',map:'карта',ofc:'🔥 официальный',cr:'👑 создатель',s1:'официальный контент yupi 🎬',s2:'сделал этот сайт ✨',tk:'смотреть в tiktok',i1h:'👋 кто мы?',i1:'мы создаём контент и хотим, чтобы у всех наших poyositos было самое лучшее и всегда был кто-то для игры. будь счастлив, бро! ждём тебя в домике дона юпи :3',i2h:'🎮 как зайти?',i2a:'☕ <b>java:</b> сетевая игра → добавить сервер → вставьте ip.',i2b:'📱 <b>bedrock:</b> играть → серверы → добавить сервер → ip и порт.',i3h:'🆘 сервер выключен?',i3:'серверы aternos включаются, когда кто-то их запускает. если не получается зайти, попросите включить его в discord 💬',i4h:'💜 авторы',i4:'сайт сделан mukecito_ при помощи claude ai ✨ спасибо всем poyositos, которые заглядывают сюда.',foot:'сделано с 💜 пользователем <b>mukecito_</b> · powered by claude ai 🤖',sp:['теперь с poyositos!','будь счастлив, бро!','дон юпи передаёт привет 👑','пиксели и фиолетовый!','сделано mukecito_ ✨','криперов тут нет!']}
+  };
+  const LINKS={discord:'https://discord.gg/PkHDyUUX3R',whatsapp:'https://chat.whatsapp.com/DpmAPWjFr8bFEvWLzRZTkU?s=cl&p=a&iam=2'};
+  const LANGS=['es','en','ru'];
+  let lang=localStorage.getItem('yupi-lang')||'es';
+  let sound=localStorage.getItem('yupi-snd')!=='off';
+  let audioCtx,toastTimer;
+  const $=s=>document.querySelector(s);
+  const $$=s=>document.querySelectorAll(s);
+
+  function tone(freqs,step=0.09,type='sine'){
+    if(!sound)return;
+    try{
+      audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==='suspended')audioCtx.resume();
+      freqs.forEach((f,i)=>{
+        const t=audioCtx.currentTime+i*step*0.8;
+        const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+        o.type=type;o.frequency.value=f;
+        g.gain.setValueAtTime(0.13,t);
+        g.gain.exponentialRampToValueAtTime(0.001,t+step);
+        o.connect(g).connect(audioCtx.destination);
+        o.start(t);o.stop(t+step);
+      });
+    }catch(e){}
+  }
+
+  function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1800)}
+  function splash(){const l=T[lang].sp;$('#splash').textContent=l[Math.random()*l.length|0]}
+  function applyLang(){const d=T[lang];document.documentElement.lang=lang;$$('[data-i18n]').forEach(el=>el.innerHTML=d[el.dataset.i18n]);$('#lang').textContent='🌐 '+lang;splash();localStorage.setItem('yupi-lang',lang)}
+  function setTheme(t){document.documentElement.dataset.theme=t;$('#theme').textContent=t==='dark'?'🌙':'☀️';localStorage.setItem('yupi-theme',t)}
+
+  $('#lang').onclick=()=>{lang=LANGS[(LANGS.indexOf(lang)+1)%LANGS.length];applyLang();tone([500,750],0.08,'triangle')};
+  $('#theme').onclick=()=>{setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');tone([300,600,900],0.1,'triangle')};
+  $('#snd').onclick=()=>{sound=!sound;$('#snd').textContent=sound?'🔊':'🔇';localStorage.setItem('yupi-snd',sound?'on':'off');tone([523,784])};
+  $('#splash').onclick=()=>{splash();tone([880,1175],0.07)};
+
+  $$('.cp').forEach(btn=>btn.onclick=async()=>{
+    const v=btn.dataset.v;
+    try{await navigator.clipboard.writeText(v)}catch(e){
+      const a=document.createElement('textarea');a.value=v;document.body.append(a);a.select();document.execCommand('copy');a.remove();
+    }
+    tone([660,990,1320],0.09);
+    toast(T[lang].copied+' '+v);
+  });
+
+  document.addEventListener('click',e=>{if(e.target.closest('.nav a,a.btn,a.join'))tone([620,880],0.07)});
+  $$('[data-link]').forEach(a=>a.href=LINKS[a.dataset.link]);
+
+  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)$$('.nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+  $$('section[id]').forEach(s=>io.observe(s));
+
+  (()=>{
+    const cv=$('#fx');
+    const gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});
+    if(!gl)return;
+    const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const fs=`precision mediump float;
+uniform vec2 u_res;uniform float u_t;
+void main(){
+vec2 uv=(gl_FragCoord.xy/u_res)*2.0-1.0;
+uv.x*=u_res.x/u_res.y;
+vec2 q=uv*1.5;
+for(int i=0;i<4;i++){q+=0.55*vec2(sin(q.y*1.4+u_t*0.4),cos(q.x*1.2-u_t*0.35));}
+float w=0.5+0.5*sin(q.x*0.9+q.y*1.1+u_t*0.25);
+float ridge=pow(1.0-abs(sin(q.x*1.7-q.y*1.3+u_t*0.2)),10.0);
+vec3 c=mix(vec3(0.02,0.0,0.03),vec3(0.26,0.08,0.48),smoothstep(0.25,0.95,w));
+c+=vec3(1.0,0.31,0.85)*ridge*0.12;
+gl_FragColor=vec4(c,1.0);
+}`;
+    const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s};
+    const prog=gl.createProgram();
+    gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));
+    gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+    const buf=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const a=gl.getAttribLocation(prog,'p');
+    gl.enableVertexAttribArray(a);
+    gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+    const uRes=gl.getUniformLocation(prog,'u_res');
+    const uT=gl.getUniformLocation(prog,'u_t');
+    const draw=t=>{gl.uniform1f(uT,t/1000);gl.drawArrays(gl.TRIANGLES,0,3)};
+    const fit=()=>{
+      cv.width=Math.max(1,Math.floor(innerWidth/2));
+      cv.height=Math.max(1,Math.floor(innerHeight/2));
+      gl.viewport(0,0,cv.width,cv.height);
+      gl.uniform2f(uRes,cv.width,cv.height);
+      if(still)draw(0);
+    };
+    let last=0;
+    const loop=now=>{
+      requestAnimationFrame(loop);
+      if(document.hidden||document.documentElement.dataset.theme!=='dark'||now-last<33)return;
+      last=now;
+      draw(now);
+    };
+    fit();
+    addEventListener('resize',fit);
+    if(!still)requestAnimationFrame(loop);
+  })();
+
+  $('#egg').onclick=e=>{
+    const r=e.currentTarget.getBoundingClientRect();
+    for(let i=0;i<24;i++){
+      const s=document.createElement('span');
+      s.className='star';
+      s.textContent=['★','✦','✧','⭐'][i%4];
+      s.style.left=r.left+r.width/2+'px';
+      s.style.top=r.top+r.height/2+'px';
+      s.style.setProperty('--dx',(Math.random()-0.5)*320+'px');
+      s.style.setProperty('--dy',-(80+Math.random()*260)+'px');
+      s.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+      document.body.append(s);
+      setTimeout(()=>s.remove(),950);
+    }
+    tone([988,1319,1760],0.08,'triangle');
+  };
+  setTheme(localStorage.getItem('yupi-theme')||'dark');
+  $('#snd').textContent=sound?'🔊':'🔇';
+  applyLang();
+  </script>
+</body>
+</html>
