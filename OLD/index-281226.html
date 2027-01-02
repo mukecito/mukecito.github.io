@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#9b1bff">
+<title>Yupi Servers · made by mukecito_</title>
+<meta name="description" content="Servidores de Minecraft Yupi · made by mukecito_ · powered by Claude AI">
+<link rel="icon" href="img/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14052a;--card:#22104a;--txt:#f7eeff;--mut:#cfa8ff;--acc:#9b1bff;--acc2:#e040ff;--edge:#6a25c9;--shade:#2a0a62;--glass:#ffffff12}
+[data-theme=light]{--bg:#f6efff;--card:#fff;--txt:#2b0a4f;--mut:#6c3ab0;--edge:#c49bff;--shade:#d6bcff;--glass:#7a2bd60f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:Nunito,system-ui,sans-serif;background:radial-gradient(#a21cff26 1.5px,transparent 1.5px) 0 0/24px 24px,var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;transition:background-color .4s,color .4s}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.top{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;background:linear-gradient(90deg,#1c0543,#6a12c4 55%,#a21cff);border-bottom:3px solid var(--acc2);box-shadow:0 6px 24px #a21cff66}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:900;font-size:20px;text-decoration:none}
+.brand img{width:42px;height:42px;border-radius:50%;border:2px solid #fff;transition:transform .3s}
+.brand:hover img{transform:rotate(-12deg) scale(1.1)}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;font-weight:800;padding:8px 14px;border-radius:12px;transition:background .2s}
+.nav a:hover,.nav a.on{background:var(--acc2);box-shadow:0 0 14px #e040ffbb}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:12px;font-weight:800;color:#fff;background:#ffffff22;border:2px solid #ffffff55;text-decoration:none;white-space:nowrap;transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#ffffff40}
+.btn.dc{background:#5865f2;border-color:#8c95ff}
+.btn.pr{background:linear-gradient(#f0a6ff,#e040ff 40%,#a21cff);border-color:#fbd6ff;box-shadow:0 4px 0 #5b0fb5;text-shadow:0 2px 0 #4a0a80}
+section{max-width:1000px;margin:0 auto;padding:36px 18px}
+.hero{text-align:center;padding-top:48px}
+.sticker{display:inline-block;padding:8px;filter:drop-shadow(0 0 22px #a21cff99);animation:float 4s ease-in-out infinite}
+.sticker img{display:block;width:min(460px,78vw)}
+.sticker.sm img{width:min(300px,70vw)}
+.fb{color:#2b0a4f;font-size:44px;font-weight:900}
+@keyframes float{50%{transform:translateY(-10px)}}
+.splash{display:inline-block;margin-top:22px;padding:6px 14px;border-radius:10px;background:#1a0630;border:2px solid #ffff55;color:#ffff55;font-weight:900;transform:rotate(-4deg);cursor:pointer;box-shadow:0 0 16px #ffff5566}
+.sub{margin-top:14px;color:var(--mut);font-weight:800;font-size:18px}
+.credit{margin-top:6px;font-size:14px;font-weight:700;opacity:.85}
+.stats{margin-top:18px;display:inline-block;padding:8px 16px;border-radius:14px;background:var(--glass);border:2px dashed var(--edge);font-weight:800}
+h2{text-align:center;font-size:clamp(28px,4.5vw,40px);font-weight:900;margin-bottom:24px;background:linear-gradient(90deg,#7a12d6,#c02cff,#e040ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px #a21cff77)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px}
+.card{background:var(--card);border:3px solid var(--edge);border-radius:22px;padding:22px;box-shadow:0 8px 0 var(--shade)}
+.badge{display:inline-block;background:var(--acc2);color:#fff;font-weight:900;font-size:13px;padding:4px 10px;border-radius:8px;margin-bottom:8px}
+.card h3{font-size:26px;font-weight:900;margin-bottom:4px}
+.banner{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:2px solid var(--edge);margin-bottom:14px}
+.ph{display:grid;place-items:center;font-size:72px;background:linear-gradient(135deg,#3a0b78,#a21cff,#e040ff)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border:2px dashed var(--edge);border-radius:14px;background:var(--glass)}
+.row small{display:block;color:var(--mut);font-weight:800;font-size:14px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:17px;font-weight:800;word-break:break-all}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tags span{padding:6px 10px;border-radius:10px;background:#a21cff26;font-weight:700;font-size:14px}
+.cta{text-align:center;margin-top:26px}
+.soc{text-align:center}
+.av{position:relative;width:120px;height:120px;margin:0 auto 14px;border-radius:50%;border:4px solid var(--acc2);box-shadow:0 0 24px #e040ffaa;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:46px;font-weight:900}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.soc h3{background:linear-gradient(90deg,#7a12d6,#e040ff,#9b1bff);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:28px}
+.soc p{color:var(--mut);font-weight:700;margin:6px 0 16px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.info h3{font-size:21px;color:var(--acc2);margin-bottom:10px}
+.info p,.info li{line-height:1.6;font-weight:600}
+.info ul{list-style:none;display:grid;gap:10px}
+footer{text-align:center;padding:30px 16px 50px;color:var(--mut);font-weight:700;line-height:1.8}
+footer b,footer a{color:var(--acc2)}
+#toast{position:fixed;left:50%;bottom:24px;z-index:99;transform:translate(-50%,160px);background:var(--acc);color:#fff;font-weight:900;padding:12px 22px;border-radius:14px;box-shadow:0 6px 0 #5b0fb5;transition:transform .35s cubic-bezier(.2,1.4,.4,1);white-space:nowrap}
+#toast.show{transform:translate(-50%,0)}
+.px{position:fixed;top:0;z-index:-1;background:var(--acc2);opacity:.35;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
+@media(max-width:640px){.brand span{display:none}.nav{order:3;width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#"><img src="img/icono.png" alt="" onerror="this.remove()"><span>YUPI SERVERS</span></a>
+  <nav class="nav">
+    <a href="#servers" data-i18n="n1"></a>
+    <a href="#info" data-i18n="n2"></a>
+    <a href="#social" data-i18n="n3"></a>
+  </nav>
+  <div class="ctrl">
+    <button class="btn" id="lang" aria-label="Idioma"></button>
+    <button class="btn" id="theme" aria-label="Tema"></button>
+    <button class="btn" id="snd" aria-label="Sonido"></button>
+    <a class="btn dc" href="https://discord.gg/PkHDyUUX3R" target="_blank" rel="noopener">💬 Discord</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="sticker"><img src="img/logo.png" alt="Yupi Servers" onerror="this.outerHTML='<h1 class=fb>YUPI SERVERS</h1>'"></div>
+  <div><span class="splash" id="splash"></span></div>
+  <p class="sub" data-i18n="hsub"></p>
+  <p class="credit" data-i18n="credit"></p>
+  <p class="stats" data-i18n="stats"></p>
+</section>
+
+<section id="servers">
+  <h2 data-i18n="t1"></h2>
+  <div class="grid">
+    <article class="card">
+      <img class="banner" src="img/events.png" alt="Yupi EVENTS" onerror="this.remove()">
+      <span class="badge">BEDROCK &amp; JAVA</span>
+      <h3>🗓️ Events server</h3>
+      <div class="row">
+        <div><small>🌐 IP</small><code>yupi-events.aternos.me</code></div>
+        <button class="btn pr cp" data-v="yupi-events.aternos.me">📋 <span data-i18n="copy"></span></button>
+      </div>
+      <div class="row">
+        <div><small>🔌 <span data-i18n="port"></span></small><code>40101</code></div>
+        <button class="btn pr cp" data-v="40101">📋 <span data-i18n="copy"></span></button>
+      </div>
+      <div class="tags"><span data-i18n="jv"></span><span data-i18n="bd"></span></div>
+    </article>
+    <article class="card">
+      <img class="banner" src="img/smp.png" alt="Yupi SMP" onerror="this.remove()">
+      <span class="badge">BEDROCK &amp; JAVA</span>
+      <h3>⭐ Main server</h3>
+      <div class="row">
+        <div><small>🌐 IP</small><code>yupi-smp.exaroton.me</code></div>
+        <button class="btn pr cp" data-v="yupi-smp.exaroton.me">📋 <span data-i18n="copy"></span></button>
+      </div>
+      <div class="row">
+        <div><small>🔌 <span data-i18n="port"></span></small><code>56390</code></div>
+        <button class="btn pr cp" data-v="56390">📋 <span data-i18n="copy"></span></button>
+      </div>
+      <div class="tags"><span data-i18n="jv"></span><span data-i18n="bd"></span></div>
+    </article>
+  </div>
+  <div class="cta"><a class="btn dc" href="https://discord.gg/PkHDyUUX3R" target="_blank" rel="noopener">💬 <span data-i18n="dc"></span></a></div>
+</section>
+
+<section id="info">
+  <h2 data-i18n="t2"></h2>
+  <div class="info">
+    <div class="card"><h3 data-i18n="i1h"></h3><p data-i18n="i1"></p></div>
+    <div class="card"><h3 data-i18n="i2h"></h3><ul><li data-i18n="i2a"></li><li data-i18n="i2b"></li></ul></div>
+    <div class="card"><h3 data-i18n="i3h"></h3><p data-i18n="i3"></p></div>
+    <div class="card"><h3 data-i18n="i4h"></h3><p data-i18n="i4"></p></div>
+  </div>
+  <div class="cta"><a class="btn dc" href="https://discord.gg/PkHDyUUX3R" target="_blank" rel="noopener">💬 <span data-i18n="dc"></span></a></div>
+</section>
+
+<section id="social">
+  <h2 data-i18n="t3"></h2>
+  <div class="cta"><div class="sticker sm"><img src="img/listen.png" alt="Listen!" onerror="this.parentNode.remove()"></div></div>
+  <div class="grid" style="margin-top:26px">
+    <article class="card soc">
+      <div class="av"><img src="img/tiktok-yupi.png" alt="" onerror="this.remove()"><span>Y</span></div>
+      <span class="badge" data-i18n="ofc"></span>
+      <h3>✦ YUPI.LIVP0 ✦</h3>
+      <p data-i18n="s1"></p>
+      <a class="btn pr" href="https://www.tiktok.com/@yupi.livp0" target="_blank" rel="noopener">🎵 <span data-i18n="tk"></span></a>
+    </article>
+    <article class="card soc">
+      <div class="av"><img src="img/tiktok-kvds.png" alt="" onerror="this.remove()"><span>M</span></div>
+      <span class="badge" data-i18n="cr"></span>
+      <h3>mukecito_</h3>
+      <p data-i18n="s2"></p>
+      <a class="btn pr" href="https://www.tiktok.com/@._kvds_" target="_blank" rel="noopener">🎵 <span data-i18n="tk"></span></a>
+    </article>
+  </div>
+  <div class="cta"><a class="btn dc" href="https://discord.gg/PkHDyUUX3R" target="_blank" rel="noopener">💬 <span data-i18n="dc"></span></a></div>
+</section>
+
+<footer>
+  <p data-i18n="foot"></p>
+  <p>💬 <a href="https://discord.gg/PkHDyUUX3R" target="_blank" rel="noopener">discord.gg/PkHDyUUX3R</a></p>
+</footer>
+<div id="toast"></div>
+
+<script>
+const T={
+es:{n1:'Servers',n2:'Info',n3:'Redes sociales',hsub:'Servidores de Minecraft para jugar con tus poyositos 💜',credit:'🛠️ Hecho por mukecito_ · powered by Claude AI',stats:'🎮 2 servidores · 🎵 2 cuentas · 💜 ∞ poyositos',t1:'🎮 Servidores',t2:'📖 Info',t3:'📱 Redes sociales',port:'Puerto (Bedrock)',copy:'Copiar',copied:'¡Copiado! 💜',jv:'☕ Java: cualquier versión',bd:'📱 Bedrock: solo la última versión',ofc:'🔥 Oficial',cr:'👑 Creador',s1:'Contenido oficial del Yupi 🎬',s2:'Hizo esta web ✨',tk:'Ver en TikTok',dc:'Únete al Discord',i1h:'👋 ¿Quiénes somos?',i1:'Somos creadores de contenido y personas dispuestas a hacer que todos nuestros poyositos tengan lo mejor de lo mejor para siempre jugar con alguien. ¡Sé feliz y vive la vida bro! Te queremos siempre en la casita del don yupi :3',i2h:'🎮 ¿Cómo unirte?',i2a:'☕ <b>Java:</b> Multijugador → Agregar servidor → pegá la IP.',i2b:'📱 <b>Bedrock:</b> Jugar → Servidores → Agregar servidor → IP y puerto.',i3h:'🆘 ¿Server apagado?',i3:'Los servers de Aternos se encienden cuando alguien los inicia. Si no podés entrar, pedí que lo prendan en el Discord 💬',i4h:'💜 Créditos',i4:'Página hecha por mukecito_ con ayuda de Claude AI ✨ Gracias a todos los poyositos que pasan por acá.',foot:'Hecho con 💜 por <b>mukecito_</b> · powered by Claude AI 🤖',sp:['¡Ahora con poyositos!','¡Bro, sé feliz!','Don Yupi te saluda 👑','¡Pixeles y morado!','Hecho por mukecito_ ✨','¡Sin creepers aquí!']},
+en:{n1:'Servers',n2:'Info',n3:'Social media',hsub:'Minecraft servers to play with your poyositos 💜',credit:'🛠️ Made by mukecito_ · powered by Claude AI',stats:'🎮 2 servers · 🎵 2 accounts · 💜 ∞ poyositos',t1:'🎮 Servers',t2:'📖 Info',t3:'📱 Social media',port:'Port (Bedrock)',copy:'Copy',copied:'Copied! 💜',jv:'☕ Java: any version',bd:'📱 Bedrock: latest version only',ofc:'🔥 Official',cr:'👑 Creator',s1:'Official Yupi content 🎬',s2:'Made this website ✨',tk:'Watch on TikTok',dc:'Join the Discord',i1h:'👋 Who are we?',i1:'We are content creators and people who want all our poyositos to have the very best, so they can always play with someone. Be happy and live your life, bro! We always want you in the little house of Don Yupi :3',i2h:'🎮 How to join?',i2a:'☕ <b>Java:</b> Multiplayer → Add Server → paste the IP.',i2b:'📱 <b>Bedrock:</b> Play → Servers → Add Server → IP and port.',i3h:'🆘 Server offline?',i3:'Aternos servers turn on when someone starts them. If you cannot join, ask for it to be started on Discord 💬',i4h:'💜 Credits',i4:'Website made by mukecito_ with help from Claude AI ✨ Thanks to all the poyositos who stop by.',foot:'Made with 💜 by <b>mukecito_</b> · powered by Claude AI 🤖',sp:['Now with poyositos!','Be happy, bro!','Don Yupi says hi 👑','Pixels & purple!','Made by mukecito_ ✨','No creepers here!']},
+ru:{n1:'Серверы',n2:'Инфо',n3:'Соцсети',hsub:'Серверы Minecraft для игры с друзьями 💜',credit:'🛠️ Сделано mukecito_ · powered by Claude AI',stats:'🎮 2 сервера · 🎵 2 аккаунта · 💜 ∞ poyositos',t1:'🎮 Серверы',t2:'📖 Инфо',t3:'📱 Соцсети',port:'Порт (Bedrock)',copy:'Копировать',copied:'Скопировано! 💜',jv:'☕ Java: любая версия',bd:'📱 Bedrock: только последняя версия',ofc:'🔥 Официальный',cr:'👑 Создатель',s1:'Официальный контент Yupi 🎬',s2:'Сделал этот сайт ✨',tk:'Смотреть в TikTok',dc:'Присоединиться к Discord',i1h:'👋 Кто мы?',i1:'Мы создаём контент и хотим, чтобы все наши poyositos получали самое лучшее и всегда могли с кем-то поиграть. Будь счастлив и живи на полную, бро! Мы всегда ждём тебя в домике дона Юпи :3',i2h:'🎮 Как зайти?',i2a:'☕ <b>Java:</b> Сетевая игра → Добавить сервер → вставьте IP.',i2b:'📱 <b>Bedrock:</b> Играть → Серверы → Добавить сервер → IP и порт.',i3h:'🆘 Сервер выключен?',i3:'Серверы Aternos включаются, когда кто-то их запускает. Если не получается зайти, попросите включить его в Discord 💬',i4h:'💜 Авторы',i4:'Сайт сделан mukecito_ при помощи Claude AI ✨ Спасибо всем poyositos, которые заглядывают сюда.',foot:'Сделано с 💜 пользователем <b>mukecito_</b> · powered by Claude AI 🤖',sp:['Теперь с poyositos!','Будь счастлив, бро!','Дон Юпи передаёт привет 👑','Пиксели и фиолетовый!','Сделано mukecito_ ✨','Криперов тут нет!']}
+};
+const L=['es','en','ru'];
+let lang=localStorage.getItem('yupi-lang')||'es';
+let snd=localStorage.getItem('yupi-snd')!=='off',ac,tt;
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+
+function sfx(f,d=.09,type='sine'){
+  if(!snd)return;
+  try{
+    ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==='suspended')ac.resume();
+    f.forEach((n,i)=>{
+      const t=ac.currentTime+i*d*.8,o=ac.createOscillator(),g=ac.createGain();
+      o.type=type;o.frequency.value=n;
+      g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+      o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);
+    });
+  }catch(e){}
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800)}
+function splash(){const a=T[lang].sp;$('#splash').textContent=a[Math.random()*a.length|0]}
+function apply(){
+  const d=T[lang];
+  document.documentElement.lang=lang;
+  $$('[data-i18n]').forEach(e=>e.innerHTML=d[e.dataset.i18n]);
+  $('#lang').textContent='🌐 '+lang.toUpperCase();
+  splash();
+  localStorage.setItem('yupi-lang',lang);
+}
+function setTheme(t){
+  document.documentElement.dataset.theme=t;
+  $('#theme').textContent=t==='dark'?'🌙':'☀️';
+  localStorage.setItem('yupi-theme',t);
+}
+
+$('#lang').onclick=()=>{lang=L[(L.indexOf(lang)+1)%L.length];apply();sfx([500,750],.08,'triangle')};
+$('#theme').onclick=()=>{setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');sfx([300,600,900],.1,'triangle')};
+$('#snd').onclick=()=>{snd=!snd;$('#snd').textContent=snd?'🔊':'🔇';localStorage.setItem('yupi-snd',snd?'on':'off');sfx([523,784])};
+$('#splash').onclick=()=>{splash();sfx([880,1175],.07)};
+$$('.cp').forEach(b=>b.onclick=async()=>{
+  const v=b.dataset.v;
+  try{await navigator.clipboard.writeText(v)}catch(e){const x=document.createElement('textarea');x.value=v;document.body.append(x);x.select();document.execCommand('copy');x.remove()}
+  sfx([660,990,1320],.09);
+  toast(T[lang].copied+' '+v);
+});
+document.addEventListener('click',e=>{if(e.target.closest('.nav a,a.btn'))sfx([620,880],.07)});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)$$('.nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id));
+}),{rootMargin:'-40% 0px -55% 0px'});
+$$('section[id]').forEach(s=>io.observe(s));
+
+for(let i=0;i<14;i++){
+  const p=document.createElement('i'),s=6+Math.random()*8;
+  p.className='px';
+  Object.assign(p.style,{left:Math.random()*100+'vw',width:s+'px',height:s+'px',animationDuration:(14+Math.random()*16)+'s',animationDelay:-Math.random()*25+'s'});
+  document.body.append(p);
+}
+
+setTheme(localStorage.getItem('yupi-theme')||'dark');
+$('#snd').textContent=snd?'🔊':'🔇';
+apply();
+</script>
+</body>
+</html>
